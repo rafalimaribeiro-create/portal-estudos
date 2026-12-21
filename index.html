@@ -200,7 +200,6 @@
   .ed-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:4px;}
   .ed-nome{font-family:'DM Serif Display',serif;font-size:21px;color:var(--text);flex:1;line-height:1.25;}
   .ed-meta{font-size:12px;font-family:'DM Mono',monospace;color:var(--muted);margin-bottom:14px;letter-spacing:.04em;}
-  .ed-dias{color:var(--accent);font-weight:500;}
   .ed-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:2px 6px;
     border-radius:5px;flex-shrink:0;}
   .ed-del:hover{color:#e07b7b;background:rgba(224,123,123,.1);}
@@ -1737,18 +1736,17 @@ function edMarcar(id,materia,ok){
   renderEditais();
 }
 
-function edDiasTxt(iso){
-  return edDias(iso).replace(/<[^>]*>/g,'');
-}
-function edDias(iso){
+// A data da prova, sem contagem regressiva.
+function edData(iso){
   if(!iso) return '';
-  const hoje=new Date(); hoje.setHours(0,0,0,0);
-  const d=new Date(iso+'T00:00:00');
-  const n=Math.round((d-hoje)/86400000);
-  if(n>1)  return '<span class="ed-dias">faltam '+n+' dias</span>';
-  if(n===1) return '<span class="ed-dias">é amanhã</span>';
-  if(n===0) return '<span class="ed-dias">é hoje</span>';
-  return 'já realizada';
+  const p=String(iso).split('-');
+  if(p.length!==3) return '';
+  return 'prova em '+p[2]+'/'+p[1]+'/'+p[0];
+}
+function edDataCurta(iso){
+  if(!iso) return '';
+  const p=String(iso).split('-');
+  return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : '';
 }
 
 // ── escolha do edital e expansão das matérias ──
@@ -1844,7 +1842,7 @@ function renderEditais(){
       'onclick="edSel(\''+e.id+'\')">'+
       '<span class="ed-item-nome">'+edEsc(e.nome)+'</span>'+
       '<span class="ed-item-bar"><i style="width:'+pct+'%"></i></span>'+
-      '<span class="ed-item-pct">'+fez+'/'+tot+' · '+(e.data?edDiasTxt(e.data):'sem data')+'</span>'+
+      '<span class="ed-item-pct">'+fez+'/'+tot+(e.data?' · '+edDataCurta(e.data):'')+'</span>'+
     '</button>';
   }).join('');
 
@@ -1852,7 +1850,7 @@ function renderEditais(){
   const tot=e.materias.length;
   const fez=e.materias.filter(m=>e.feitas[m.nome]).length;
   const pct=tot?Math.round(fez/tot*100):0;
-  const meta=[e.banca,e.data?edDias(e.data):''].filter(Boolean).join(' · ');
+  const meta=[e.banca,edData(e.data)].filter(Boolean).join(' · ');
   const temCont=e.materias.some(m=>(m.cont||[]).length);
   const abertas=e.materias.filter(m=>edAberto.has(e.id+'|'+m.nome)).length;
 
