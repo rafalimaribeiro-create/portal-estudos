@@ -1616,18 +1616,43 @@ function edNorm(t){
   return (t||'').toLowerCase().replace(/[áàãâäéêèëíìîïóôõòöúùûüçñ]/g,
     c=>ED_SEM_ACENTO[c]||c);
 }
+// Sobe de número sempre que ED_SEED mudar. Sem isso, a cópia gravada no
+// navegador na primeira visita ganha da nova para sempre — foi o que
+// aconteceu quando o conteúdo programático entrou depois dos editais.
+const ED_SEED_VER='2';
+
+// Repõe os editais que vêm prontos, preservando o que já foi marcado como
+// revisado. Edital que o usuário apagou não volta: a atualização só alcança
+// o que ainda está na lista.
+function edAtualizaSeed(lista){
+  return lista.map(e=>{
+    const novo=ED_SEED.find(s=>s.id===e.id);
+    if(!novo) return e;
+    const n=JSON.parse(JSON.stringify(novo));
+    n.feitas=e.feitas||{};
+    return n;
+  });
+}
+
 function edLoad(){
   try{
     const raw=localStorage.getItem('_editais');
+    const ver=localStorage.getItem('_editais_seed');
     // Primeira visita: planta os editais já lidos. A marca impede que eles
     // voltem sozinhos depois que o usuário apagar.
-    if(raw===null && !localStorage.getItem('_editais_seed')){
+    if(raw===null && !ver){
       const s=JSON.parse(JSON.stringify(ED_SEED));
-      localStorage.setItem('_editais_seed','1');
+      localStorage.setItem('_editais_seed',ED_SEED_VER);
       localStorage.setItem('_editais',JSON.stringify(s));
       return s;
     }
-    return JSON.parse(raw||'[]');
+    let lista=JSON.parse(raw||'[]');
+    if(ver!==ED_SEED_VER){
+      lista=edAtualizaSeed(lista);
+      localStorage.setItem('_editais_seed',ED_SEED_VER);
+      localStorage.setItem('_editais',JSON.stringify(lista));
+    }
+    return lista;
   }catch(e){ return []; }
 }
 function edStore(v){
