@@ -221,6 +221,53 @@
   .ed-semmapa{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted);
     border:1px dashed var(--border);border-radius:6px;padding:3px 10px;white-space:nowrap;opacity:.75;}
 
+  .ed-wrap{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start;}
+  .ed-menu{position:sticky;top:16px;display:flex;flex-direction:column;gap:6px;}
+  .ed-menu-tit{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);padding:0 4px 6px;}
+  .ed-item{display:grid;gap:7px;text-align:left;background:var(--surface);cursor:pointer;
+    border:1px solid var(--border);border-left:3px solid transparent;border-radius:10px;
+    padding:12px 14px;font-family:'DM Sans',sans-serif;transition:border-color .2s,background .2s;}
+  .ed-item:hover{border-color:var(--muted);}
+  .ed-item.sel{border-left-color:var(--accent);background:var(--surface2);}
+  .ed-item-nome{font-size:13px;line-height:1.35;color:var(--text);}
+  .ed-item.sel .ed-item-nome{color:var(--accent);}
+  .ed-item-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+  .ed-item-bar i{display:block;height:100%;background:var(--accent);border-radius:2px;}
+  .ed-item-pct{font-size:10.5px;font-family:'DM Mono',monospace;color:var(--muted);letter-spacing:.03em;}
+
+  .ed-acoes{margin-bottom:6px;}
+  .ed-acoes button{background:none;border:1px solid var(--border);border-radius:6px;
+    color:var(--muted);font-size:11px;font-family:'DM Mono',monospace;padding:4px 11px;
+    cursor:pointer;transition:color .2s,border-color .2s;}
+  .ed-acoes button:hover{color:var(--accent);border-color:var(--accent);}
+
+  .ed-mats .ed-mat:first-child{border-top:none;}
+  .ed-mat-nome{flex:1;display:flex;align-items:center;gap:9px;background:none;border:none;
+    text-align:left;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+    cursor:pointer;padding:0;}
+  .ed-mat-nome:disabled{cursor:default;}
+  .ed-mat-nome:not(:disabled):hover > span:nth-child(2){color:var(--accent);}
+  .ed-seta{font-size:10px;color:var(--muted);width:11px;flex-shrink:0;}
+  .ed-mat.aberto .ed-seta{color:var(--accent);}
+  .ed-n{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);
+    border:1px solid var(--border);border-radius:20px;padding:1px 8px;white-space:nowrap;}
+  .ed-mat.feito .ed-mat-nome > span:nth-child(2){color:var(--muted);text-decoration:line-through;}
+
+  .ed-cont{padding:4px 0 16px 20px;margin-left:7px;border-left:2px solid var(--border);}
+  .ed-top-item{margin-bottom:13px;}
+  .ed-top-item:last-child{margin-bottom:0;}
+  .ed-top-item h4{font-size:12px;font-family:'DM Mono',monospace;letter-spacing:.05em;
+    color:var(--accent);margin:0 0 5px;font-weight:500;}
+  .ed-top-item ul{margin:0;padding-left:17px;}
+  .ed-top-item li{font-size:13px;line-height:1.62;color:var(--text);opacity:.82;margin-bottom:2px;}
+  .ed-cont-vazio{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0;}
+
+  @media(max-width:860px){
+    .ed-wrap{grid-template-columns:1fr;}
+    .ed-menu{position:static;}
+  }
+
   /* formulário */
   #ed-modal{display:none;position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.6);
     align-items:center;justify-content:center;padding:24px;}
@@ -837,52 +884,738 @@ const ED_SEM_MAPA = ['Direito Penal','Direito Processual Penal','Direito Interna
 // Editais já cadastrados, lidos do conteúdo programático oficial.
 // Só entram na primeira visita; depois quem manda é o que está salvo.
 const ED_SEED = [
-  {
-    id:'ed_pinhais_proc',
-    nome:'Procurador — Prefeitura de Pinhais/PR',
-    banca:'Fundação FAFIPA · Edital 01.003/2026 · 1 vaga (20h) · R$ 6.285,82',
-    data:'2027-01-24',
-    materias:[
-      {nome:'Direito Constitucional',                    arq:'mapas_const.html'},
-      {nome:'Direito Administrativo',                    arq:'mapas_admin.html'},
-      {nome:'Direito Urbanístico',                       arq:'mapas_durbanistico.html'},
-      {nome:'Direito Ambiental',                         arq:'mapas_ambiental.html'},
-      {nome:'Direito Tributário e Processo Tributário',  arq:'mapas_dtributario.html'},
-      {nome:'Direito Financeiro e Responsabilidade Fiscal', arq:'mapas_dfinanceiro.html'},
-      {nome:'Direito Processual Civil',                  arq:'mapas_pcivil.html'},
-      {nome:'Direito Civil',                             arq:'direito_civil_mapas_v4.html'},
-      {nome:'Direito Empresarial',                       arq:'mapas_dempresarial.html'},
-      {nome:'Direito do Trabalho',                       arq:'mapas_dtrabalho.html'},
-      {nome:'Direito Processual do Trabalho',            arq:'mapas_ptrabalho.html'},
-      {nome:'Direito Previdenciário',                    arq:'mapas_dprevidenciario.html'},
-      {nome:'Súmulas dos Tribunais Superiores (STF e STJ)', arq:null},
-      {nome:'Língua Portuguesa (comuns)',                arq:null},
-      {nome:'Informática (comuns)',                      arq:null},
-      {nome:'Conhecimentos Gerais (comuns)',             arq:null}
-    ],
-    feitas:{}
-  },
-  {
-    id:'ed_anpd_direito',
-    nome:'ANPD — Especialista em Regulação, Formação: Direito',
-    banca:'Cebraspe · Cargo 2 · 25 vagas imediatas · Brasília/DF',
-    data:'2027-04-18',
-    materias:[
-      {nome:'Direito Constitucional',  arq:'mapas_const.html'},
-      {nome:'Direito Administrativo',  arq:'mapas_admin.html'},
-      {nome:'Proteção de Dados Pessoais (LGPD)', arq:null},
-      {nome:'Proteção de Crianças e Adolescentes no Ambiente Digital (ECA Digital)', arq:null},
-      {nome:'Direito Digital',         arq:null},
-      {nome:'Língua Portuguesa (básicos)', arq:null},
-      {nome:'Ética Pública e Responsabilidade Profissional (básicos)', arq:null},
-      {nome:'Noções de Regulação e Agências Reguladoras (básicos)', arq:null}
-    ],
-    feitas:{}
-  }
+ {
+  "id": "ed_pinhais_proc",
+  "nome": "Procurador — Prefeitura de Pinhais/PR",
+  "banca": "Fundação FAFIPA · Edital 01.003/2026 · 1 vaga (20h) · R$ 6.285,82",
+  "data": "2027-01-24",
+  "materias": [
+   {
+    "nome": "Direito Constitucional",
+    "arq": "mapas_const.html",
+    "cont": [
+     {
+      "t": "Teoria da Constituição e Hermenêutica",
+      "d": "Conceito, classificação, aplicabilidade e eficácia das normas constitucionais. Disposições Constitucionais Transitórias. Supremacia da Constituição. Recepção, repristinação e desconstitucionalização. Hermenêutica e interpretação constitucional. Constitucionalismo e Neoconstitucionalismo. Mutação constitucional"
+     },
+     {
+      "t": "Poder Constituinte",
+      "d": "Originário, derivado (reformador, revisor e decorrente). Limitações formais, materiais, circunstanciais e temporais à reforma constitucional. Princípios Fundamentais"
+     },
+     {
+      "t": "Controle de Constitucionalidade",
+      "d": "Sistema brasileiro de controle de constitucionalidade. Controle difuso e concentrado. Ação Direta de Inconstitucionalidade (ADI), Ação Declaratória de Constitucionalidade (ADC), Ação Direta de Inconstitucionalidade por Omissão (ADO) e Arguição de Descumprimento de Preceito Fundamental (ADPF). Controle de constitucionalidade estadual e em face da Lei Orgânica do Município. Modulação de efeitos, técnicas de decisão e Súmulas Vinculantes"
+     },
+     {
+      "t": "Direitos e Garantias Fundamentais",
+      "d": "Direitos individuais, coletivos e sociais e seus mecanismos de efetivação. Princípios da legalidade e da isonomia. Reserva do possível, mínimo existencial e proibição do retrocesso social"
+     },
+     {
+      "t": "Garantias constitucionais",
+      "d": "Habeas Corpus, Mandado de Segurança (individual e coletivo), Mandado de Injunção, Habeas Data, Ação Popular e Ação Civil Pública"
+     },
+     {
+      "t": "Organização do Estado e Federação",
+      "d": "Estado Federal, características, bens e repartição constitucional de competências (exclusiva, privativa, comum e concorrente)"
+     },
+     {
+      "t": "Estado-membro",
+      "d": "autonomia e competências. Constituição do Estado do Paraná. Autonomia dos Municípios e competências municipais. Intervenção Federal e Estadual"
+     },
+     {
+      "t": "Organização dos Poderes",
+      "d": "Separação de poderes e sistema de freios e contrapesos"
+     },
+     {
+      "t": "Poder Legislativo",
+      "d": "organização, atribuições, processo legislativo municipal, imunidades, comissões parlamentares, fiscalização financeira/orçamentária e Tribunal de Contas"
+     },
+     {
+      "t": "Poder Executivo",
+      "d": "organização, atribuições, poder regulamentar e responsabilidade"
+     },
+     {
+      "t": "Poder Judiciário",
+      "d": "organização, competências e Conselho Nacional de Justiça (CNJ)"
+     },
+     {
+      "t": "Funções Essenciais à Justiça e Advocacia Pública",
+      "d": "Ministério Público, Advocacia, Advocacia Geral da União e Advocacia Pública Municipal"
+     },
+     {
+      "t": "Procuradoria-Geral do Município",
+      "d": "prerrogativas constitucionais, organização, atribuições e autonomia institucional"
+     },
+     {
+      "t": "Administração Pública e Servidores",
+      "d": "Princípios constitucionais da Administração Pública. Regime constitucional dos servidores públicos civis. Teto e subteto remuneratório constitucional. Nacionalidade. Partidos Políticos. Sistema Eleitoral. Justiça Eleitoral. Suspensão e Perda dos Direitos Políticos"
+     },
+     {
+      "t": "Tributação, Finanças e Ordem Econômica",
+      "d": "Sistema Tributário Nacional na Constituição. Princípios e limitações do poder de tributar. Competências tributárias. Impostos da União, dos Estados, do Distrito Federal e dos Municípios. Transição e diretrizes constitucionais da Reforma Tributária (Emenda Constitucional nº 132/2023): Imposto sobre Bens e Serviços (IBS), Imposto Seletivo (IS), Comitê Gestor do IBS e regras de transição federativas. Repartição das receitas tributárias"
+     },
+     {
+      "t": "Ordem econômica e financeira",
+      "d": "princípios gerais, política urbana, agrícola, fundiária, reforma agrária e função social da propriedade. Intervenção do Estado no domínio econômico. Ordem Social. Seguridade Social. Saúde. Previdência Social. Assistência Social. Educação, Cultura e Desporto. Ciência e Tecnologia. Comunicação Social. Meio Ambiente. Família, Criança, Adolescente e Pessoa Idosa. Povos Indígenas"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Administrativo",
+    "arq": "mapas_admin.html",
+    "cont": [
+     {
+      "t": "Teoria Geral e Princípios da Administração Pública",
+      "d": "Objeto, fontes e regime jurídico-administrativo. Princípios expressos e implícitos da Administração Pública e a jurisprudência dos Tribunais Superiores. LINDB (Decreto-Lei nº 4.657/1942 e Lei nº 13.655/2018) aplicada ao Direito Público"
+     },
+     {
+      "t": "Organização Administrativa",
+      "d": "Administração Direta e Indireta. Autarquias, Fundações Públicas, Empresas Públicas, Sociedades de Economia Mista e Agências Reguladoras. Consórcios Públicos (Lei nº 11.107/2005) e Convênios de Cooperação entre entes federados"
+     },
+     {
+      "t": "Terceiro Setor",
+      "d": "Serviços Sociais Autônomos (Sistema S), Organizações Sociais (OS), Organizações da Sociedade Civil de Interesse Público (OSCIP), Organizações da Sociedade Civil (OSCs) e Parcerias da Lei nº 13.019/2014"
+     },
+     {
+      "t": "Atos e Processo Administrativo",
+      "d": "Conceito, requisitos, atributos, classificação e espécies de atos administrativos. Vinculação e discricionariedade. Teoria dos Motivos Determinantes"
+     },
+     {
+      "t": "Invalidação",
+      "d": "revogação, anulação, cassação e convalidação. Processo Administrativo em geral"
+     },
+     {
+      "t": "Licitações e Contratos Administrativos",
+      "d": "Lei Federal nº 14.133/2021 (Nova Lei de Licitações e Contratos Administrativos): princípios, modalidades, critérios de julgamento, contratação direta (inexigibilidade e dispensa), alienações e procedimentos auxiliares"
+     },
+     {
+      "t": "Regime contratual",
+      "d": "alteração, execução, inexecução, equilíbrio econômico-financeiro e extinção dos contratos"
+     },
+     {
+      "t": "Bens e Serviços Públicos",
+      "d": "Bens públicos: classificação, regime jurídico, afetação, desafetação e formas de alienação"
+     },
+     {
+      "t": "Uso de bens públicos por particulares",
+      "d": "autorização, permissão, concessão de uso e concessão de direito real de uso"
+     },
+     {
+      "t": "Serviços públicos",
+      "d": "conceito, princípios, prestação direta e indireta, regulação e direitos dos usuários"
+     },
+     {
+      "t": "Poder de Polícia e Intervenção do Estado",
+      "d": "Poder de polícia: conceito, atributos, limites, fases e delegação"
+     },
+     {
+      "t": "Intervenção estatal na propriedade privada",
+      "d": "limitação administrativa, tombamento, servidão administrativa, requisição e ocupação temporária"
+     },
+     {
+      "t": "Desapropriação por utilidade pública e interesse social",
+      "d": "procedimento administrativo e judicial, indenização e desapropriação indireta"
+     },
+     {
+      "t": "Agentes Públicos",
+      "d": "Cargo, emprego e função pública. Regime constitucional e provimento. Limites de despesa com pessoal na Lei de Responsabilidade Fiscal"
+     },
+     {
+      "t": "Responsabilidade Civil e Controle da Administração",
+      "d": "Responsabilidade extracontratual do Estado: teoria do risco administrativo, danos por omissão, causas excludentes e mitigantes, e ação regressiva. Improbidade Administrativa (Lei Federal nº 8.429/1992 com as alterações da Lei nº 14.230/2021) e Responsabilidade dos Prefeitos (Decreto-Lei nº 201/1967). Lei Anticorrupção (Lei Federal nº 12.846/2013). Lei de Acesso à Informação (Lei Federal nº 12.527/2011). Sistemas de controle administrativo, legislativo e judicial. Atuação do Tribunal de Contas do Estado do Paraná. Assistência Social. Sistema Único. Lei Orgânica (Lei Federal nº 8.742/1993 e alterações legislativas posteriores). Sistema Único de Saúde. Lei nº 8.080/1990 e alterações legislativas posteriores; Lei nº 8.142/1990, política de dispensação de medicamentos, responsabilidade dos entes da Federação pela dispensação de medicamentos"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Urbanístico",
+    "arq": "mapas_durbanistico.html",
+    "cont": [
+     {
+      "t": "Teoria Geral e Fundamentos",
+      "d": "Conceito, objeto, autonomia e princípios do Direito Urbanístico. Função social da cidade e da propriedade urbana. Direito à cidade e direito à moradia"
+     },
+     {
+      "t": "Ordem Urbanística Constitucional, Estatuto da Metrópole e Estatuto da Cidade",
+      "d": "Estatuto da Metrópole (Lei Federal nº 13.089/2015). Estatuto da Cidade (Lei Federal nº 10.257/2001): diretrizes gerais, gestão democrática, Plano Diretor e instrumentos de política urbana (outorga onerosa, transferência do direito de construir, Parcelamento, Edificação ou Utilização Compulsórios (PEUC), IPTU progressivo no tempo, desapropriação-sanção, consórcio imobiliário e direito de preempção)"
+     },
+     {
+      "t": "Parcelamento e Ordenamento do Solo Urbano",
+      "d": "Loteamento, desmembramento e arruamento. Lei Federal nº 6.766/1979 e alterações legislativas posteriores. Regularização Fundiária Urbanística (REBURB): Legislação federal (Lei nº 13.465/2017) e instrumentos de REBURB-S e REBURB-E aplicados ao contexto municipal. Usucapião especial urbana"
+     },
+     {
+      "t": "Proteção e Tutela da Ordem Urbanística",
+      "d": "Poder de polícia urbanístico, licenciamento, fiscalização e sanções. Controle jurisdicional e extrajudicial (Ação Civil Pública, Ação Popular e Termos de Ajustamento de Conduta)"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Ambiental",
+    "arq": "mapas_ambiental.html",
+    "cont": [
+     {
+      "t": "Fundamentos e Princípios",
+      "d": "Princípios constitucionais e gerais do Direito Ambiental (prevenção, precaução, poluidor-pagador, usuário-pagador, cooperação, informação e participação). Conceito jurídico de meio ambiente e seus aspectos (natural, artificial, cultural e do trabalho). Política Nacional do Meio Ambiente (PNMA) e SISNAMA: Lei Federal nº 6.938/1981 e Regulamentação. Instrumentos de proteção ambiental. Licenciamento ambiental e avaliação de impacto ambiental (EIA/RIMA). Resoluções CONAMA nº 01/1986, nº 237/1997 e nº 378/2006. Repartição de competências materiais e legislativas ambientais (Lei Complementar nº 140/2011)"
+     },
+     {
+      "t": "Legislação Ambiental Específica",
+      "d": "Código Florestal (Lei Federal nº 12.651/2012), Áreas de Preservação Permanente (APP) e Reserva Legal urbana e rural; Sistema Nacional de Unidades de Conservação - SNUC (Lei Federal nº 9.985/2000); Recursos Hídricos (Lei Federal nº 9.433/1997) e saneamento básico (Lei Federal nº 11.445/2007 e Lei Federal nº 14.026/2020); Política Nacional de Resíduos Sólidos (Lei Federal nº 12.305/2010)"
+     },
+     {
+      "t": "Responsabilidade e Tutela Ambiental",
+      "d": "Responsabilidade administrativa, civil (objetiva, solidária e propter rem) e penal por danos ambientais. Crimes ambientais e sanções (Lei Federal nº 9.605/1998 e Decreto nº 6.514/2008). Função do Município na fiscalização e aplicação de penalidades"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Tributário e Processo Tributário",
+    "arq": "mapas_dtributario.html",
+    "cont": [
+     {
+      "t": "Sistema Tributário Nacional e Competências",
+      "d": "Conceito de tributo e espécies tributárias. Princípios constitucionais tributários e limitações ao poder de tributar. Imunidades, isenções, não incidência e diferimento. Competência tributária municipal e conflitos de competência. O novo modelo de tributação sobre o consumo decorrente da Reforma Tributária (Emenda Constitucional nº 132/2023): Imposto sobre Bens e Serviços (IBS), princípio do destino, não cumulatividade plena, atuação do Comitê Gestor do IBS e período de transição entre a legislação do ISSQN e do IBS"
+     },
+     {
+      "t": "Obrigação e Crédito Tributário",
+      "d": "Fato gerador, hipótese de incidência e regra-matriz de incidência. Sujeição ativa e passiva, solidariedade e domicílio tributário. Responsabilidade tributária (sucessores, terceiros e infrações). Denúncia espontânea. Lançamento tributário e modalidades. Suspensão, extinção e exclusão do crédito tributário. Tributos Municipais em Espécie (Legislação Federal e Local): IPTU: Regra-matriz, imunidades, isenções, progressividade e lançamento no Código Tributário Municipal"
+     },
+     {
+      "t": "ISSQN",
+      "d": "Lei Complementar Federal nº 116/2003. Local da prestação, alíquotas, sujeição passiva e retenção na fonte. ITBI: Regra-matriz, momento de ocorrência do fato gerador, base de cálculo e imunidades"
+     },
+     {
+      "t": "Taxas e Contribuição de Melhoria",
+      "d": "Taxas pelo exercício do poder de polícia e por serviços públicos. Contribuição de Melhoria. Processo Tributário (Administrativo e Judicial): Processo Administrativo Fiscal do Município, consulta tributária e Dívida Ativa. Execução Fiscal (Lei Federal nº 6.830/1980), Embargos à Execução, Exceção de Pré-Executividade e Cautelar Fiscal"
+     },
+     {
+      "t": "Ações do contribuinte",
+      "d": "Ação Anulatória, Declaratória, Repetição de Indébito, Consignação em Pagamento e Mandado de Segurança"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Financeiro e Responsabilidade Fiscal",
+    "arq": "mapas_dfinanceiro.html",
+    "cont": [
+     {
+      "t": "",
+      "d": "Normas gerais de Direito Financeiro (Lei Federal nº 4.320/1964) e orçamento público (PPA, LDO e LOA). Lei Complementar Federal nº 101/2000 (Lei de Responsabilidade Fiscal): planejamento, receita pública, despesa pública, despesa com pessoal, transferências voluntárias, dívida pública e restos a pagar"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Processual Civil",
+    "arq": "mapas_pcivil.html",
+    "cont": [
+     {
+      "t": "Teoria Geral do Processo e Normas Fundamentais",
+      "d": "Princípios fundamentais do Processo Civil. Aplicação da norma processual no tempo e espaço"
+     },
+     {
+      "t": "Jurisdição, Competência e Ação",
+      "d": "Limites da jurisdição nacional e cooperação internacional. Competência absoluta e relativa, modificação de competência e conexões. Competência nas ações em que o Município é parte ou interessado"
+     },
+     {
+      "t": "Sujeitos do Processo e Intervenção de Terceiros",
+      "d": "Capacidade processual, litisconsórcio e modalidades de intervenção de terceiros. Desconsideração da personalidade jurídica. Prerrogativas e atuação da Fazenda Pública em juízo (prazos, remessa necessária e execução diferenciada)"
+     },
+     {
+      "t": "Atos Processuais e Tutela Provisória",
+      "d": "Forma, tempo, lugar e prazos dos atos processuais"
+     },
+     {
+      "t": "Tutela provisória",
+      "d": "tutela de urgência (cautelar e antecipada) e tutela de evidência contra e a favor da Fazenda Pública"
+     },
+     {
+      "t": "Procedimento Comum e Provas",
+      "d": "Petição inicial, contestação, reconvenção e revelia. Teoria geral da prova, ônus da prova e provas em espécie. Sentença, coisa julgada e motivação das decisões.Recursos e Processo nos Tribunais: Teoria geral dos recursos, apelação, agravo de instrumento, embargos de declaração, recurso especial e extraordinário. Incidente de Resolução de Demandas Repetitivas (IRDR), Incidente de Assunção de Competência (IAC) e Reclamação Constitucional"
+     },
+     {
+      "t": "Ações Constitucionais, Coletivas e Procedimentos Especiais",
+      "d": "Mandado de Segurança, Ação Civil Pública, Ação Popular e Ação de Improbidade Administrativa. Ações possessórias e embargos de terceiro. Suspensão de segurança, de liminar e de tutela antecipada formulada pela Fazenda Pública"
+     },
+     {
+      "t": "Juizados Especiais e Métodos Consensuais",
+      "d": "Juizado Especial da Fazenda Pública (Lei Federal nº 12.153/2009). Conciliação, mediação e arbitragem envolvendo o Ente Público"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Civil",
+    "arq": "direito_civil_mapas_v4.html",
+    "cont": [
+     {
+      "t": "Parte Geral do Direito Civil",
+      "d": "LINDB. Pessoa natural e pessoa jurídica. Bens públicos e privados"
+     },
+     {
+      "t": "Fato, ato e negócio jurídico",
+      "d": "defeitos, invalidades e eficácia. Prescrição e decadência. Prescrição quinquenal (prescrição contra e a favor da Fazenda Pública - Decreto Federal nº 20.910/1932)"
+     },
+     {
+      "t": "Obrigações e Contratos",
+      "d": "Teoria geral das obrigações, modalidades, adimplemento e inadimplemento. Teoria geral dos contratos, princípios contratuais, boa-fé objetiva e função social. Espécies contratuais no Código Civil (compra e venda, doação, mandato, fiança e transação)"
+     },
+     {
+      "t": "Responsabilidade Civil",
+      "d": "Elementos da responsabilidade civil (conduta, nexo causal e dano). Dano material, moral e estético. Responsabilidade civil objetiva e subjetiva"
+     },
+     {
+      "t": "Direitos Reais",
+      "d": "Posse e Propriedade. Aquisição e perda da propriedade imóvel. Usucapião. Restrições ao direito de propriedade e vizinhança. Condomínio e Direitos Reais sobre coisa alheia"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Empresarial",
+    "arq": "mapas_dempresarial.html",
+    "cont": [
+     {
+      "t": "",
+      "d": "Empresa, empresário e estabelecimento empresarial. Sociedades empresárias e simples. Sociedade Limitada e Sociedade por Ações. Sociedades de Economia Mista e Empresas Públicas Municipais. Falência e Recuperação Judicial (Lei Federal nº 11.101/2005 com as alterações trazidas pela Lei Federal nº 14.112/2020): habilitação de créditos públicos, classificação de créditos e impactos nos contratos com a Administração"
+     }
+    ]
+   },
+   {
+    "nome": "Direito do Trabalho",
+    "arq": "mapas_dtrabalho.html",
+    "cont": [
+     {
+      "t": "Direito do Trabalho",
+      "d": "Princípios e fontes. Proteção constitucional ao trabalho e relação de emprego"
+     },
+     {
+      "t": "Regimes funcionais",
+      "d": "estatutário, celetista e contratação temporária no setor público"
+     },
+     {
+      "t": "Contrato de Trabalho e Administração Pública",
+      "d": "Contrato de trabalho com o Ente Público e exigência de concurso público. Terceirização de serviços e responsabilidade da Administração Pública"
+     },
+     {
+      "t": "Condições de Trabalho e Rescisão",
+      "d": "Duração do trabalho, jornada, horas extras e intervalos. Salário, remuneração e equiparação salarial. Segurança e saúde no trabalho (insalubridade e periculosidade). Extinção do contrato de trabalho e FGTS"
+     },
+     {
+      "t": "Direito Coletivo e Greve",
+      "d": "Organização sindical e direito de greve no setor público"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Processual do Trabalho",
+    "arq": "mapas_ptrabalho.html",
+    "cont": [
+     {
+      "t": "",
+      "d": "Organização e competência da Justiça do Trabalho. Prerrogativas da Fazenda Pública na Justiça do Trabalho. Procedimentos, provas, audiências e recursos trabalhistas"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Previdenciário",
+    "arq": "mapas_dprevidenciario.html",
+    "cont": [
+     {
+      "t": "Seguridade Social e Regime Geral",
+      "d": "Seguridade Social na CF/88: saúde, assistência social e previdência social. Princípios e diretrizes. Regime Geral de Previdência Social - RGPS (Leis Nacionais nº 8.212/1991 e nº 8.213/1991): segurados, filiação, custeio e benefícios em espécie. Regimes Próprios de Previdência Social (RPPS): Disciplina constitucional do RPPS e reformas constitucionais (ECs nº 20/1998, nº 41/2003, nº 47/2005, nº 70/2012 e EC nº 103/2019). Normas gerais dos RPPS (Lei Federal nº 9.717/1998 e Lei Federal nº 10.887/2004)"
+     },
+     {
+      "t": "Diretrizes do RPPS",
+      "d": "contributividade, solidariedade, equilíbrio financeiro e atuarial, vedação de contagem de tempo fictício, contagem recíproca e compensação financeira entre regimes"
+     }
+    ]
+   },
+   {
+    "nome": "Súmulas dos Tribunais Superiores (STF e STJ)",
+    "arq": null,
+    "cont": [
+     {
+      "t": "",
+      "d": "Súmulas do Superior Tribunal de Justiça e do Supremo Tribunal Federal, conforme previsto no conteúdo programático do cargo."
+     }
+    ]
+   },
+   {
+    "nome": "Língua Portuguesa (comuns)",
+    "arq": null,
+    "cont": [
+     {
+      "t": "Língua Portuguesa",
+      "d": "Análise e interpretação de texto (compreensão global; ponto de vista do autor, ideias centrais desenvolvidas em cada parágrafo, inferências). Comunicação, linguagem e variações linguísticas. Funções da linguagem. Gêneros e tipologias textuais. Elementos de coesão e coerência textual. Ortografia oficial (acentuação gráfica, letra e fonema, sílaba, encontros vocálicos e consonantais, dígrafos). Emprego das classes de palavras. Semântica (sinônimos e antônimos, significação das palavras, sentido conotativo e denotativo). Funções sintáticas. Sintaxe (coordenação e subordinação). Concordâncias nominal e verbal. Regências verbal e nominal. Emprego de sinal indicativo de crase. Pontuação. Emprego do que e do se. Uso dos porquês. Literatura brasileira: prosa e poesia, autores e obras, figuras de linguagem."
+     }
+    ]
+   },
+   {
+    "nome": "Informática (comuns)",
+    "arq": null,
+    "cont": [
+     {
+      "t": "Informática",
+      "d": "Conceitos de informática. Hardware de entrada e saída. Software. Atalhos de teclado. Gerenciamento de arquivos. Segurança de dados. Ambientes operacionais: Windows 10 e 11; Google Workspace (Docs e Sheets). Conhecimentos básicos em pacote Office (Word e Excel). Navegadores de internet. Armazenamento externo e ferramentas de gerenciamento e compartilhamento de arquivos em nuvem (Google Drive). E-mails: Outlook, Gmail, webmail (Zimbra), busca e pesquisa na web. Inteligência artificial e ferramentas generativas de texto (ChatGPT, Copilot, Gemini)."
+     }
+    ]
+   },
+   {
+    "nome": "Conhecimentos Gerais (comuns)",
+    "arq": null,
+    "cont": [
+     {
+      "t": "Conhecimentos Gerais",
+      "d": "Aspectos culturais, sociais, históricos e geográficos do Brasil, do município de Pinhais e do Estado do Paraná. Atualidades. Cenários políticos. Ciência, tecnologia e inovação. Constituição Federal: Título I, dos princípios fundamentais (art. 1º ao 4º); Título II, dos direitos e garantias fundamentais (art. 5º ao 17); Título III, da organização do Estado (art. 18 e 19; art. 29 e 30; art. 37 ao 41); Título IV, da organização dos poderes (art. 44 ao 75). Lei nº 8.429/1992 e Lei nº 14.230/2021, improbidade administrativa. Lei nº 12.527/2011, acesso à informação. Lei nº 10.048/2000, prioridade de atendimento. Lei nº 8.069/1990, ECA (disposições preliminares e direitos fundamentais). Lei nº 4.657/1942, LINDB (art. 20 ao 30). Lei nº 13.709/2018, LGPD (Capítulo IV)."
+     }
+    ]
+   }
+  ],
+  "feitas": {}
+ },
+ {
+  "id": "ed_anpd_direito",
+  "nome": "ANPD — Especialista em Regulação, Formação: Direito",
+  "banca": "Cebraspe · Cargo 2 · 25 vagas imediatas · Brasília/DF",
+  "data": "2027-04-18",
+  "materias": [
+   {
+    "nome": "Direito Constitucional",
+    "arq": "mapas_const.html",
+    "cont": [
+     {
+      "t": "1 Direito constitucional",
+      "d": "1.1 Noções gerais, ciclos constitucionais"
+     },
+     {
+      "t": "2 Classificações das constituições",
+      "d": ""
+     },
+     {
+      "t": "3 Poder constituinte",
+      "d": "3.1 Fundamentos do poder constituinte. 3.2 Poder constituinte originário e derivado. 3.3 Reforma e revisão constitucionais. 3.4 Limitação do poder de revisão. 3.5 Emendas à Constituição. 3.6 Poder constituinte e revolução"
+     },
+     {
+      "t": "4 Controle de constitucionalidade",
+      "d": "4.1 Conceito e sistemas de controle de constitucionalidade. 4.2 Inconstitucionalidade: por ação e por omissão. 4.3 Sistema brasileiro de controle de constitucionalidade. 4.4 Arguição de descumprimento de preceitos fundamentais. 4.5 Fenômeno jurídico da desconstitucionalização"
+     },
+     {
+      "t": "5 Interpretação constitucional",
+      "d": ""
+     },
+     {
+      "t": "6 Direitos e deveres fundamentais",
+      "d": "6.1 Direitos e deveres individuais e coletivos. 6.2 Direito à vida, à liberdade, à igualdade, à segurança, à propriedade, à liberdade de expressão, à intimidade e à proteção de dados pessoais. 6.3 Colisão de Direitos Fundamentais e teoria da ponderação de valores. Limitação aos Direitos Fundamentais. Proporcionalidade e razoabilidade"
+     },
+     {
+      "t": "7 Administração pública",
+      "d": "7.1 Disposições gerais. 7.2 Servidores públicos"
+     },
+     {
+      "t": "8 Finanças públicas",
+      "d": "8.1 Normas gerais. 8.2 Ordem econômica e financeira. 8.3 Princípios gerais da atividade econômica"
+     }
+    ]
+   },
+   {
+    "nome": "Direito Administrativo",
+    "arq": "mapas_admin.html",
+    "cont": [
+     {
+      "t": "1 Atos administrativos",
+      "d": "1.1 Conceitos, requisitos, elementos, pressupostos e classificação. 1.2 Fato e ato administrativo. 1.3 Atos administrativos em espécie. 1.4 O silêncio no direito administrativo. 1.5 Cassação. 1.6 Revogação e anulação. 1.7 Processo administrativo. 1.8 Fatos da administração pública: atos da administração pública e fatos administrativos. 1.9 Formação do ato administrativo: elementos, procedimento administrativo. 1.10 Validade, eficácia e autoexecutoriedade do ato administrativo. 1.11 Atos administrativos simples, complexos e compostos. 1.12 Atos administrativos unilaterais, bilaterais e multilaterais. 1.13 Atos administrativos gerais e individuais. 1.14 Atos administrativos vinculados e discricionários. 1.15 Mérito do ato administrativo, discricionariedade. 1.16 Ato administrativo inexistente. 1.17 Teoria das nulidades no direito administrativo. 1.18 Atos administrativos nulos e anuláveis. 1.19 Vícios do ato administrativo. 1.20 Teoria dos motivos determinantes. 1.21 Revogação, anulação e convalidação do ato administrativo"
+     },
+     {
+      "t": "",
+      "d": "Controle e responsabilização da administração: controle administrativo, controle judicial, controle legislativo"
+     },
+     {
+      "t": "3 Agentes públicos",
+      "d": "3.1 Espécies e classificação. 3.2 Cargo, emprego e função públicos. 3.3 Formas de provimento e vacância dos cargos públicos. 3.4 Responsabilidade civil, penal e administrativa"
+     },
+     {
+      "t": "4 Regime jurídico-administrativo",
+      "d": "4.1 Conceito. 4.2 Conteúdo: supremacia do interesse público sobre o privado e indisponibilidade, pela administração, dos interesses públicos. 4.3 Princípios expressos e implícitos da administração pública. 4.4 Jurisprudência aplicada dos tribunais superiores"
+     },
+     {
+      "t": "5 Agências reguladoras",
+      "d": ""
+     },
+     {
+      "t": "6 Processo administrativo",
+      "d": ""
+     },
+     {
+      "t": "7 Poderes e deveres da administração pública",
+      "d": "7.1 Poder regulamentar. 7.2 Dever de agir. 7.3 Dever de eficiência. 7.4 Dever de probidade. 7.5 Dever de prestação de contas. 7.6 Uso e abuso do poder. 7.7 Jurisprudência aplicada dos tribunais superiores"
+     },
+     {
+      "t": "",
+      "d": "Regulamento do Processo de Fiscalização e do Processo Administrativo Sancionador no âmbito da Autoridade Nacional de Proteção de Dados (Resolução CD/ANPD nº 1, de 28 de outubro de 2021)"
+     },
+     {
+      "t": "",
+      "d": "Regulamento de Dosimetria e Aplicação de Sanções Administrativas (Resolução CD/ANPD nº 4, de 24 de fevereiro de 2023)"
+     }
+    ]
+   },
+   {
+    "nome": "Proteção de Dados Pessoais (LGPD)",
+    "arq": null,
+    "cont": [
+     {
+      "t": "",
+      "d": "Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 e alterações)"
+     },
+     {
+      "t": "1 Aspectos gerais",
+      "d": "1.1 Origem e histórico da proteção de dados pessoais no Brasil. 1.2 Fundamentos da proteção de dados pessoais. 1.3 Âmbito de aplicação material, territorial e extraterritorial da lei. 1.4 Hipóteses de inaplicabilidade e regimes especiais de tratamento. 1.5 Dados anonimizados, pseudonimização e anonimização. 1.6 Ciclo de vida dos dados pessoais. 1.7 Princípios da LGPD"
+     },
+     {
+      "t": "2 Hipóteses legais para o tratamento de dados pessoais e dados pessoais sensíveis",
+      "d": "2.1 Aplicação, requisitos, limites e salvaguardas das hipóteses legais de tratamento de dados pessoais. 2.2 Tratamento de dados pessoais sensíveis"
+     },
+     {
+      "t": "3 Direitos dos titulares",
+      "d": "3.1 Exercício de direitos. 3.2 Confirmação da existência de tratamento. 3.3 Revisão de decisões automatizadas. 3.4 Requisições de titulares. 3.5. Requerimentos (denúncias e petições de titulares) apresentados à ANPD"
+     },
+     {
+      "t": "4 Agentes de tratamento e responsabilização",
+      "d": "4.1 Controlador, operador e controladoria conjunta. 4.2 Encarregado pelo tratamento de dados pessoais. 4.3 Resolução CD/ANPD nº 18, de 16 de julho de 2024. 4.4 Tratamento irregular de dados pessoais. 4.5 Agente de Tratamento de Pequeno Porte. 4.6. Resolução CD/ANPD nº 2, de 27 de janeiro de 2022"
+     },
+     {
+      "t": "5 Governança, prestação de contas e segurança",
+      "d": "5.1 Accountability e responsabilização. 5.2 Registros das operações de tratamento. 5.3 Relatório de Impacto à Proteção de Dados Pessoais. 5.4 Medidas técnicas e administrativas de segurança. 5.5 Segurança desde a concepção e por padrão. 5.6 Incidentes de segurança. 5.7 Comunicação de incidentes. 5.8 Resolução CD/ANPD nº 15, de 24 de abril de 2024"
+     },
+     {
+      "t": "6 Transferência internacional de dados pessoais",
+      "d": "6.1 Hipóteses autorizativas. 6.2 Nível adequado de proteção. 6.3 Cláusulas contratuais e garantias apropriadas. 6.4. Resolução CD/ANPD nº 19, de 23 de agosto de 2024"
+     },
+     {
+      "t": "7 Proteção de dados pessoais pelo Poder Público",
+      "d": "7.1 Regras aplicáveis ao tratamento de dados pessoais pelo Poder Público. 7.2 Compartilhamento e uso compartilhado de dados. 7.3 Transparência e finalidade pública"
+     },
+     {
+      "t": "8 Fiscalização e sanções administrativas",
+      "d": "8.1 Procedimento de fiscalização e Processo Administrativo Sancionador. 8.2 Medidas preventivas. 8.3 Infrações e sanções administrativas. 8.4 Dosimetria e individualização das sanções administrativas"
+     },
+     {
+      "t": "9 Incidentes de segurança envolvendo dados pessoais",
+      "d": "9.1 Conceito. 9.2 Avaliação de risco e potencial dano relevante aos titulares. 9.3 Comunicação de incidentes à ANPD e aos titulares. 9.4 Conteúdo, prazos e procedimentos de notificação. 9.5 Medidas de prevenção, mitigação e reversão. 9.6 Registro, documentação e acompanhamento de incidentes"
+     },
+     {
+      "t": "10 Tratamento de dados pessoais de crianças e adolescentes",
+      "d": ""
+     },
+     {
+      "t": "11 Enunciado CD/ANPD nº 1, de 22 de maio de 2023",
+      "d": ""
+     }
+    ]
+   },
+   {
+    "nome": "Proteção de Crianças e Adolescentes no Ambiente Digital (ECA Digital)",
+    "arq": null,
+    "cont": [
+     {
+      "t": "",
+      "d": "Estatuto Digital da Criança e do Adolescente – ECA Digital (Lei nº 15.211/2025 e alterações) e Decreto nº 12.880, de 18 de março de 2026"
+     },
+     {
+      "t": "1 Aspectos gerais",
+      "d": "1.1 Origem e histórico no Brasil"
+     },
+     {
+      "t": "2 Direitos de crianças e adolescentes no ambiente digital",
+      "d": "2.1 Doutrina da proteção integral. 2.2 Fundamentos para a utilização de produtos ou serviços de tecnologia da informação por crianças e adolescentes. 2.3 Princípio do melhor interesse da criança e do adolescente. 2.4 Responsabilidade compartilhada entre família, sociedade, empresas e Estado. 2.5 Obrigações de fornecedores de produto ou serviço de tecnologia da informação direcionado a crianças e a adolescentes no país ou de acesso provável por eles. 2.6 Direitos fundamentais de crianças e adolescentes no ambiente digital. 2.7 Participação, autonomia progressiva e desenvolvimento da capacidade de autodeterminação"
+     },
+     {
+      "t": "3 Desenvolvimento de crianças e adolescentes e ambiente digital",
+      "d": "3.1 Desenvolvimento cognitivo, emocional e comportamental. 3.2 Impactos do design de produtos e serviços digitais sobre crianças e adolescentes. 3.3 Riscos associados à coleta de dados, ao monitoramento e à personalização de conteúdos"
+     },
+     {
+      "t": "4 Aplicação de medidas de proteção no ambiente digital",
+      "d": "4.1 Produtos e serviços digitais direcionados a crianças e adolescentes. 4.2 Produtos e serviços digitais de acesso provável por crianças e adolescentes. 4.3 Identificação e classificação de riscos. 4.4 Avaliação, mitigação e monitoramento de riscos. 4.5 Abordagem baseada em risco para a proteção de crianças e adolescentes"
+     },
+     {
+      "t": "5 Verificação e aferição de idade",
+      "d": "5.1 Estimativa de idade. 5.2 Inferência de idade. 5.3 Verificação de idade. 5.4 Credenciais etárias. 5.5 Limitações e riscos da autodeclaração. 5.6 Proporcionalidade e minimização de dados nos mecanismos de aferição de idade"
+     },
+     {
+      "t": "6 Supervisão parental e exercício da autoridade parental",
+      "d": ""
+     },
+     {
+      "t": "7 Publicidade digital e exploração comercial direcionada a crianças e adolescentes",
+      "d": "7.1 Exploração da vulnerabilidade de crianças e adolescentes"
+     },
+     {
+      "t": "8 Arquiteturas persuasivas e design manipulativo",
+      "d": "8.1 Arquiteturas de escolha. 8.2 Uso excessivo, problemático e compulsivo. 8.3 Práticas manipulativas, enganosas ou coercitivas"
+     },
+     {
+      "t": "9 Violências e riscos no ambiente digital",
+      "d": "9.1 Aliciamento online. 9.2 Exploração e abuso sexual de crianças e adolescentes. 9.3 Assédio online. 9.4 Cyberbullying. 9.5 Exposição a conteúdos, produtos ou serviços proibidos, impróprios ou inadequados"
+     },
+     {
+      "t": "10 Inteligência Artificial: risco à saúde e segurança de crianças e adolescentes",
+      "d": ""
+     }
+    ]
+   },
+   {
+    "nome": "Direito Digital",
+    "arq": null,
+    "cont": [
+     {
+      "t": "1 Aspectos Introdutórios ao Direito Digital",
+      "d": "1.1 A Sociedade da tecnologia e informação. 1.2 O direito na sociedade atual. 1.3 O direito digital como multi e interdisciplinar"
+     },
+     {
+      "t": "2 Marco Civil da Internet",
+      "d": "2.1 Fundamentos e princípios. 2.2 Direitos e garantias dos usuários. 2.3 Responsabilidade no Marco Civil da Internet. 2.4 Responsabilidade por conteúdos gerados por terceiros. 2.5 Hipóteses especiais de responsabilização. 2.6 Interpretação constitucional do regime de responsabilidade. 2.7 Riscos sistêmicos em plataformas digitais. 2.8 Competências regulatórias e institucionais da Agência Nacional de Proteção de Dados relacionadas ao ambiente digital"
+     },
+     {
+      "t": "3 Decretos",
+      "d": "12.975/2026 e 12.976/2026"
+     },
+     {
+      "t": "4 Aspectos do direito digital no âmbito cível e consumerista",
+      "d": "4.1 Direito digital e proteção da intimidade, privacidade, honra e imagem. 4.2 Responsabilidade civil e novas relações jurídicas no âmbito digital. 4.3 Direito do consumidor e regulação das relações comerciais pela internet"
+     },
+     {
+      "t": "5 Aspectos do direito digital no campo processual",
+      "d": "5.1 Processo eletrônico"
+     },
+     {
+      "t": "6 Inteligência artificial",
+      "d": "6.1 Tratamento de dados pessoais em sistemas de inteligência artificial. Governança, transparência e prestação de contas. Avaliação e mitigação de riscos. 6.2. Inteligência artificial e proteção de crianças e adolescentes no ambiente digital. Sistemas de recomendação, perfilamento, publicidade direcionada, técnicas de influência e riscos associados ao uso de sistemas automatizados por crianças e adolescentes"
+     }
+    ]
+   },
+   {
+    "nome": "Língua Portuguesa (básicos)",
+    "arq": null,
+    "cont": [
+     {
+      "t": "1 Compreensão e interpretação de textos de gêneros variados",
+      "d": ""
+     },
+     {
+      "t": "2 Reconhecimento de tipos e gêneros textuais",
+      "d": ""
+     },
+     {
+      "t": "3 Domínio da ortografia oficial",
+      "d": ""
+     },
+     {
+      "t": "4 Domínio dos mecanismos de coesão textual",
+      "d": "4.1 Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual. 4.2 Emprego de tempos e modos verbais"
+     },
+     {
+      "t": "5 Domínio da estrutura morfossintática do período",
+      "d": "5.1 Emprego das classes de palavras. 5.2 Relações de coordenação entre orações e entre termos da oração. 5.3 Relações de subordinação entre orações e entre termos da oração. 5.4 Emprego dos sinais de pontuação. 5.5 Concordância verbal e nominal. 5.6 Regência verbal e nominal. 5.7 Emprego do sinal indicativo de crase. 5.8 Colocação dos pronomes átonos"
+     },
+     {
+      "t": "6 Reescrita de frases e parágrafos do texto",
+      "d": "6.1 Significação das palavras. 6.2 Substituição de palavras ou de trechos de texto. 6.3 Reorganização da estrutura de orações e de períodos do texto. 6.4 Reescrita de textos de diferentes gêneros e níveis de formalidade"
+     },
+     {
+      "t": "7 Correspondência oficial (conforme Manual de Redação da Presidência da República)",
+      "d": "7.1 Aspectos gerais da redação oficial. 7.2 Finalidade dos expedientes oficiais. 7.3 Adequação da linguagem ao tipo de documento. 7.4 Adequação do formato do texto ao gênero"
+     }
+    ]
+   },
+   {
+    "nome": "Ética Pública e Responsabilidade Profissional (básicos)",
+    "arq": null,
+    "cont": [
+     {
+      "t": "1 Decreto",
+      "d": "1.171/1994: Fundamentos da ética pública. 1.1 Interesse público, dignidade, justiça e responsabilidade; relações entre deveres, consequências e virtudes profissionais; conflitos entre valores em decisões públicas"
+     },
+     {
+      "t": "2 Lei",
+      "d": "8.112/1990: Deveres profissionais. 2.1 Imparcialidade, probidade, diligência e respeito; autonomia técnica e responsabilidade; limites da obediência hierárquica; uso adequado de informação e recursos públicos"
+     },
+     {
+      "t": "3 Conflitos de interesses e imparcialidade",
+      "d": "3.1 Identificação de interesses privados em conflito com a função pública e medidas de prevenção, consulta e encaminhamento, nos termos dos arts. 3º a 5º, 8º e 10 da Lei nº 12.813/2013. 3.2 Impedimento e suspeição no processo administrativo federal, nos termos dos arts. 18 a 21 da Lei nº 9.784/1999; comunicação e abstenção quando exigidas"
+     }
+    ]
+   },
+   {
+    "nome": "Noções de Regulação e Agências Reguladoras (básicos)",
+    "arq": null,
+    "cont": [
+     {
+      "t": "1 O papel regulador do Estado",
+      "d": "1.1 pressupostos, objetivos e instrumentos. 1.2 conceitos básicos: regulação econômica e social; externalidades, bens públicos e bens comuns, assimetria de informação (seleção adversa e perigo moral); falhas de mercado (barreiras de entrada). 1.3 Estado e regulação; falhas de governo; conceitos de regulação, desregulação e re-regulação"
+     },
+     {
+      "t": "2 Lei nº",
+      "d": "13.848/2019 (Lei das Agências Reguladoras)"
+     },
+     {
+      "t": "3 Governança regulatória",
+      "d": ""
+     },
+     {
+      "t": "4 Intervenções e estratégias regulatórias",
+      "d": ""
+     },
+     {
+      "t": "5 Agenda Regulatória e o processo de participação e controle social",
+      "d": ""
+     },
+     {
+      "t": "6 Ferramentas de planejamento regulatório",
+      "d": ""
+     },
+     {
+      "t": "7 Monitoramento e revisões da Agenda Regulatória",
+      "d": ""
+     },
+     {
+      "t": "8 Métodos de avaliação de resultado regulatório",
+      "d": ""
+     },
+     {
+      "t": "9 Regulação Responsiva",
+      "d": ""
+     },
+     {
+      "t": "10 Agências Reguladoras: Histórico, conceito, características e controle",
+      "d": ""
+     },
+     {
+      "t": "11 Entidades reguladoras federais no Brasil",
+      "d": "11.1 Estrutura jurídica e funções. 11.2 Autonomia administrativa e poder normativo"
+     },
+     {
+      "t": "12 Transformação digital e regulação",
+      "d": "12.1 Uso de dados, tecnologias digitais e inteligência artificial na atuação regulatória e fiscalizatória. 12.2 Limitações, riscos e problemas associados ao uso de novas tecnologias no setor público"
+     },
+     {
+      "t": "13 LINDB (Decreto-Lei nº",
+      "d": "4.657/1942, arts. 20 a 30)"
+     },
+     {
+      "t": "14 Lei nº",
+      "d": "13.874/2019 (Lei da Liberdade Econômica)"
+     }
+    ]
+   }
+  ],
+  "feitas": {}
+ }
 ];
-
+// Tira acento SEM mudar o comprimento da string. A normalização NFD serviria
+// para comparar, mas decompõe 'ç' em dois caracteres e desloca as posições —
+// e é por posição que o recorte do conteúdo de cada matéria é feito.
+const ED_SEM_ACENTO={'á':'a','à':'a','ã':'a','â':'a','ä':'a','é':'e','ê':'e','è':'e',
+  'ë':'e','í':'i','ì':'i','î':'i','ï':'i','ó':'o','ô':'o','õ':'o','ò':'o','ö':'o',
+  'ú':'u','ù':'u','û':'u','ü':'u','ç':'c','ñ':'n'};
 function edNorm(t){
-  return (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  return (t||'').toLowerCase().replace(/[áàãâäéêèëíìîïóôõòöúùûüçñ]/g,
+    c=>ED_SEM_ACENTO[c]||c);
 }
 function edLoad(){
   try{
@@ -902,19 +1635,49 @@ function edStore(v){
   try{ localStorage.setItem('_editais',JSON.stringify(v)); }catch(e){}
 }
 
-// Extrai do texto do edital apenas os nomes das matérias.
+// Reconhece as matérias no texto colado do edital e guarda, para cada uma,
+// o trecho do conteúdo programático que lhe corresponde.
 function edExtrair(texto){
   const n=edNorm(texto), achadas=[];
+  // Posição da primeira menção da matéria, entre todos os termos dela.
+  const onde=termos=>termos.reduce((p,t)=>{
+    const i=t?n.indexOf(t):-1;
+    return i<0?p:(p<0?i:Math.min(p,i));
+  },-1);
+
+  // O apelido sozinho só vale se for específico: 'processual civil' serve,
+  // 'coletivo' e 'eleitoral' não, senão 'direitos individuais, coletivos' e
+  // 'Justiça Eleitoral' fariam a página inventar duas matérias que não caem.
+  const soltoServe=a=>{
+    const pal=a.trim().split(/\s+/);
+    return pal.length>=2 && !/^(do|da|de|dos|das|em|no|na)$/.test(pal[0]);
+  };
   ED_MAPAS.forEach(m=>{
-    const termos=[edNorm(m.nome)].concat(m.alias.map(a=>'direito '+a)).concat(m.alias);
-    if(termos.some(t=>n.includes(t))) achadas.push({nome:m.nome, arq:m.arq});
+    const termos=[edNorm(m.nome)]
+      .concat(m.alias.map(a=>edNorm('direito '+a)))
+      .concat(m.alias.filter(soltoServe).map(a=>edNorm(a)));
+    const p=onde(termos);
+    if(p>=0) achadas.push({nome:m.nome, arq:m.arq, _p:p});
   });
   ED_SEM_MAPA.forEach(nome=>{
-    if(n.includes(edNorm(nome))) achadas.push({nome:nome, arq:null});
+    const p=n.indexOf(edNorm(nome));
+    if(p>=0) achadas.push({nome:nome, arq:null, _p:p});
   });
-  // tira repetidas preservando a ordem
+
+  // tira repetidas, mantendo a primeira ocorrência de cada nome
   const vistas=new Set();
-  return achadas.filter(m=>vistas.has(m.nome)?false:(vistas.add(m.nome),true));
+  const lista=achadas.filter(m=>vistas.has(m.nome)?false:(vistas.add(m.nome),true));
+
+  // Ordena como o edital ordena e dá a cada matéria o trecho que vai dela até
+  // a matéria seguinte — é esse trecho que a página mostra como conteúdo.
+  lista.sort((a,b)=>a._p-b._p);
+  lista.forEach((m,i)=>{
+    const fim=(i+1<lista.length)?lista[i+1]._p:texto.length;
+    const trecho=texto.slice(m._p,fim).replace(/\s+/g,' ').trim().slice(0,6000);
+    m.cont=trecho.length>40?[{t:'',d:trecho}]:[];
+    delete m._p;
+  });
+  return lista;
 }
 
 function edPrevia(){
@@ -961,6 +1724,8 @@ function edRemover(id){
   const l=edLoad(), e=l.find(x=>x.id===id);
   if(!e || !confirm('Remover "'+e.nome+'"?')) return;
   edStore(l.filter(x=>x.id!==id));
+  if(edSelId===id){ edSelId=null;
+    try{ localStorage.removeItem('_edital_sel'); }catch(e){} }
   renderEditais();
 }
 
@@ -972,6 +1737,9 @@ function edMarcar(id,materia,ok){
   renderEditais();
 }
 
+function edDiasTxt(iso){
+  return edDias(iso).replace(/<[^>]*>/g,'');
+}
 function edDias(iso){
   if(!iso) return '';
   const hoje=new Date(); hoje.setHours(0,0,0,0);
@@ -981,6 +1749,78 @@ function edDias(iso){
   if(n===1) return '<span class="ed-dias">é amanhã</span>';
   if(n===0) return '<span class="ed-dias">é hoje</span>';
   return 'já realizada';
+}
+
+// ── escolha do edital e expansão das matérias ──
+let edSelId = null;
+const edAberto = new Set();      // chaves "idDoEdital|nomeDaMatéria"
+
+function edEsc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function edSel(id){
+  edSelId=id;
+  try{ localStorage.setItem('_edital_sel',id); }catch(e){}
+  renderEditais();
+}
+
+function edAtual(lista){
+  if(!lista.length) return null;
+  if(edSelId===null){
+    try{ edSelId=localStorage.getItem('_edital_sel'); }catch(e){}
+  }
+  return lista.find(e=>e.id===edSelId) || lista[0];
+}
+
+function edToggleMat(id,nome){
+  const k=id+'|'+nome;
+  if(edAberto.has(k)) edAberto.delete(k); else edAberto.add(k);
+  renderEditais();
+}
+
+function edTodas(id,abrir){
+  const e=edLoad().find(x=>x.id===id);
+  if(!e) return;
+  e.materias.forEach(m=>{
+    const k=id+'|'+m.nome;
+    if(abrir && (m.cont||[]).length) edAberto.add(k); else edAberto.delete(k);
+  });
+  renderEditais();
+}
+
+// Quebra um parágrafo do edital em frases, para virarem linhas separadas.
+// O ponto de "nº 13.709/2018" não corta nada porque não vem seguido de
+// espaço; o de "art. 5º" é poupado pela lista de abreviações.
+const ED_ABREV=/(?:\bart|\barts|\binc|\bincs|\bal|\bparágs?|\bpar|\bn|\bnº|\bLC|\bEC|\bDL|\bCF)\.?$/i;
+function edFrases(txt){
+  const out=[]; const re=/\.\s+/g; let ini=0, m;
+  while((m=re.exec(txt))!==null){
+    const antes=txt.slice(ini,m.index);
+    const depois=txt.charAt(m.index+m[0].length);
+    if(ED_ABREV.test(antes) || !/[A-ZÀ-Ý0-9]/.test(depois)) continue;
+    out.push(antes.trim());
+    ini=m.index+m[0].length;
+  }
+  const resto=txt.slice(ini).trim();
+  if(resto) out.push(resto);
+  return out.map(s=>s.replace(/^[\s.;]+|[\s.;]+$/g,'')).filter(s=>s.length>1);
+}
+
+function edConteudoHTML(mat){
+  const cs=mat.cont||[];
+  if(!cs.length){
+    return '<p class="ed-cont-vazio">O conteúdo programático desta matéria não '+
+      'foi guardado. Ele aparece aqui quando vem do edital cadastrado.</p>';
+  }
+  return cs.map(c=>{
+    const linhas=edFrases(c.d||'');
+    return '<div class="ed-top-item">'+
+      (c.t?'<h4>'+edEsc(c.t)+'</h4>':'')+
+      (linhas.length?'<ul>'+linhas.map(f=>'<li>'+edEsc(f)+'</li>').join('')+'</ul>':'')+
+    '</div>';
+  }).join('');
 }
 
 function renderEditais(){
@@ -994,30 +1834,69 @@ function renderEditais(){
       'a página separa as matérias e liga cada uma ao seu mapa.</div>';
     return;
   }
-  alvo.innerHTML=lista.map(e=>{
+  const atual=edAtual(lista);
+
+  const menu=lista.map(e=>{
     const tot=e.materias.length;
     const fez=e.materias.filter(m=>e.feitas[m.nome]).length;
     const pct=tot?Math.round(fez/tot*100):0;
-    const meta=[e.banca,e.data?edDias(e.data):''].filter(Boolean).join(' · ');
-    const linhas=e.materias.map(m=>{
-      const ok=!!e.feitas[m.nome];
-      const acao=m.arq
-        ? '<a class="ed-link" href="'+m.arq+'">abrir mapa →</a>'
-        : '<span class="ed-semmapa">sem mapa</span>';
-      return '<div class="ed-mat'+(ok?' feito':'')+'">'+
-        '<input type="checkbox" class="ed-chk" '+(ok?'checked':'')+
-        ' onchange="edMarcar(\''+e.id+'\',\''+m.nome.replace(/'/g,"\\'")+'\',this.checked)"/>'+
-        '<span class="ed-mat-nome">'+m.nome+'</span>'+acao+'</div>';
-    }).join('');
-    return '<div class="ed-card">'+
-      '<div class="ed-head"><div class="ed-nome">'+e.nome+'</div>'+
-      '<button class="ed-del" onclick="edRemover(\''+e.id+'\')" title="Remover">✕</button></div>'+
-      (meta?'<div class="ed-meta">'+meta+'</div>':'')+
-      '<div class="ed-bar"><div class="ed-bar-track">'+
-      '<div class="ed-bar-fill" style="width:'+pct+'%"></div></div>'+
-      '<span class="ed-bar-txt">'+fez+' / '+tot+' revisadas · '+pct+'%</span></div>'+
-      linhas+'</div>';
+    return '<button class="ed-item'+(e.id===atual.id?' sel':'')+'" '+
+      'onclick="edSel(\''+e.id+'\')">'+
+      '<span class="ed-item-nome">'+edEsc(e.nome)+'</span>'+
+      '<span class="ed-item-bar"><i style="width:'+pct+'%"></i></span>'+
+      '<span class="ed-item-pct">'+fez+'/'+tot+' · '+(e.data?edDiasTxt(e.data):'sem data')+'</span>'+
+    '</button>';
   }).join('');
+
+  const e=atual;
+  const tot=e.materias.length;
+  const fez=e.materias.filter(m=>e.feitas[m.nome]).length;
+  const pct=tot?Math.round(fez/tot*100):0;
+  const meta=[e.banca,e.data?edDias(e.data):''].filter(Boolean).join(' · ');
+  const temCont=e.materias.some(m=>(m.cont||[]).length);
+  const abertas=e.materias.filter(m=>edAberto.has(e.id+'|'+m.nome)).length;
+
+  const linhas=e.materias.map(m=>{
+    const ok=!!e.feitas[m.nome];
+    const aberto=edAberto.has(e.id+'|'+m.nome);
+    const n=(m.cont||[]).length;
+    const arg=edEsc(m.nome.replace(/\\/g,'\\\\').replace(/'/g,"\\'"));
+    const acao=m.arq
+      ? '<a class="ed-link" href="'+edEsc(m.arq)+'">abrir mapa →</a>'
+      : '<span class="ed-semmapa">sem mapa</span>';
+    return '<div class="ed-mat'+(ok?' feito':'')+(aberto?' aberto':'')+'">'+
+      '<input type="checkbox" class="ed-chk" '+(ok?'checked':'')+
+        ' title="marcar como revisada"'+
+        ' onchange="edMarcar(\''+e.id+'\',\''+arg+'\',this.checked)"/>'+
+      '<button class="ed-mat-nome" onclick="edToggleMat(\''+e.id+'\',\''+arg+'\')"'+
+        (n?'':' disabled')+'>'+
+        '<span class="ed-seta">'+(n?(aberto?'▾':'▸'):'·')+'</span>'+
+        '<span>'+edEsc(m.nome)+'</span>'+
+        (n?'<span class="ed-n">'+n+' tópicos</span>':'')+
+      '</button>'+acao+'</div>'+
+      (aberto?'<div class="ed-cont">'+edConteudoHTML(m)+'</div>':'');
+  }).join('');
+
+  alvo.innerHTML=
+    '<div class="ed-wrap">'+
+      '<aside class="ed-menu">'+
+        '<div class="ed-menu-tit">Editais</div>'+menu+
+      '</aside>'+
+      '<section class="ed-det" id="ed-det">'+
+        '<div class="ed-card">'+
+          '<div class="ed-head"><div class="ed-nome">'+edEsc(e.nome)+'</div>'+
+          '<button class="ed-del" onclick="edRemover(\''+e.id+'\')" title="Remover">✕</button></div>'+
+          (meta?'<div class="ed-meta">'+meta+'</div>':'')+
+          '<div class="ed-bar"><div class="ed-bar-track">'+
+          '<div class="ed-bar-fill" style="width:'+pct+'%"></div></div>'+
+          '<span class="ed-bar-txt">'+fez+' / '+tot+' revisadas · '+pct+'%</span></div>'+
+          (temCont?'<div class="ed-acoes">'+
+            '<button onclick="edTodas(\''+e.id+'\','+(abertas?'false':'true')+')">'+
+            (abertas?'recolher tudo':'abrir todo o conteúdo')+'</button></div>':'')+
+          '<div class="ed-mats">'+linhas+'</div>'+
+        '</div>'+
+      '</section>'+
+    '</div>';
 }
 
 // ── DATA LOADING ──
