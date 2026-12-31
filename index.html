@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portal de Estudos</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+<script src="editais_agu_dpu.js"></script>
 <script>
 (function(){
   var s=localStorage.getItem('theme')||'dark';
@@ -1606,6 +1607,8 @@ const ED_SEED = [
   "feitas": {}
  }
 ];
+// Editais maiores ficam em arquivo próprio (editais_agu_dpu.js).
+if(typeof ED_SEED_EXTRA!=='undefined') ED_SEED_EXTRA.forEach(e=>ED_SEED.push(e));
 // Tira acento SEM mudar o comprimento da string. A normalização NFD serviria
 // para comparar, mas decompõe 'ç' em dois caracteres e desloca as posições —
 // e é por posição que o recorte do conteúdo de cada matéria é feito.
@@ -1619,19 +1622,32 @@ function edNorm(t){
 // Sobe de número sempre que ED_SEED mudar. Sem isso, a cópia gravada no
 // navegador na primeira visita ganha da nova para sempre — foi o que
 // aconteceu quando o conteúdo programático entrou depois dos editais.
-const ED_SEED_VER='2';
+const ED_SEED_VER='3';
 
 // Repõe os editais que vêm prontos, preservando o que já foi marcado como
 // revisado. Edital que o usuário apagou não volta: a atualização só alcança
 // o que ainda está na lista.
 function edAtualizaSeed(lista){
-  return lista.map(e=>{
+  // Editais prontos que o usuário já conhecia (antes de existir esta lista, só
+  // os dois primeiros). O que não estiver aqui é novo e entra na lista; o que
+  // estava aqui e sumiu da lista foi apagado de propósito e não volta.
+  let vistos;
+  try{ vistos=JSON.parse(localStorage.getItem('_editais_vistos')||'null'); }catch(e){ vistos=null; }
+  if(!Array.isArray(vistos)) vistos=['ed_pinhais_proc','ed_anpd_direito'];
+  const atualizada=lista.map(e=>{
     const novo=ED_SEED.find(s=>s.id===e.id);
     if(!novo) return e;
     const n=JSON.parse(JSON.stringify(novo));
     n.feitas=e.feitas||{};
     return n;
   });
+  ED_SEED.forEach(s=>{
+    if(vistos.indexOf(s.id)<0 && !atualizada.some(e=>e.id===s.id)){
+      const n=JSON.parse(JSON.stringify(s)); n.feitas={}; atualizada.push(n);
+    }
+  });
+  try{ localStorage.setItem('_editais_vistos',JSON.stringify(ED_SEED.map(s=>s.id))); }catch(e){}
+  return atualizada;
 }
 
 function edLoad(){
@@ -1643,6 +1659,7 @@ function edLoad(){
     if(raw===null && !ver){
       const s=JSON.parse(JSON.stringify(ED_SEED));
       localStorage.setItem('_editais_seed',ED_SEED_VER);
+      localStorage.setItem('_editais_vistos',JSON.stringify(ED_SEED.map(x=>x.id)));
       localStorage.setItem('_editais',JSON.stringify(s));
       return s;
     }
@@ -1910,6 +1927,7 @@ function renderEditais(){
           '<div class="ed-head"><div class="ed-nome">'+edEsc(e.nome)+'</div>'+
           '<button class="ed-del" onclick="edRemover(\''+e.id+'\')" title="Remover">✕</button></div>'+
           (meta?'<div class="ed-meta">'+meta+'</div>':'')+
+          (e.pdf?'<div class="ed-meta"><a class="ed-link" href="'+edEsc(e.pdf)+'" target="_blank" rel="noopener">📄 abrir o edital (PDF) →</a></div>':'')+
           '<div class="ed-bar"><div class="ed-bar-track">'+
           '<div class="ed-bar-fill" style="width:'+pct+'%"></div></div>'+
           '<span class="ed-bar-txt">'+fez+' / '+tot+' revisadas · '+pct+'%</span></div>'+
